@@ -37,7 +37,6 @@ It resolves with the contents of `pack.json`.
 
 It rejects with:
 
-+ `invalid_loader` if `loader` is `vanilla`. Vanilla packs are not supported
 + `version not valid` if the Minecraft version is not supported by the loader
 + any error from [addMods](#addmods-packpath-mods)
 
