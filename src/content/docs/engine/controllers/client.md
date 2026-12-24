@@ -48,12 +48,24 @@ This function will:
 2. Create a session ID and inject it into the logging config (or set up [legacy logging](#legacy-logging) if the
    version has no logging config)
 3. Extract natives into `.temp` in the Cauldron folder
-4. Build the launch script (see [Launch Builder](/engine/tools/launch))
+4. Build the launch command (see [Launch Builder](/engine/tools/launch))
 5. Spawn the game as a detached process
 
 The function finishes when the boot process starts. It will return the session ID.
 
 The `.temp` folder is removed automatically once the game closes.
+
+#### Packaged apps on Windows
+
+On Windows the game is started by a small watcher process, which runs your app's executable again. If your app is
+packaged as a single executable (such as with `pkg`), put this at the very top of its entry file:
+
+```js
+if (process.env.CAULDRON_WATCHER) {
+    require('@jackcooperdev/cauldronengine/watcher');
+    return;
+}
+```
 
 ## Examples
 
@@ -135,7 +147,7 @@ The Minecraft access token (JWT) as a string. The username, UUID, XUID and clien
 { "demo": true }
 ```
 
-Launches with a placeholder `Demo` user.
+Launches in demo mode with a placeholder `Demo` user.
 
 ### Overrides
 

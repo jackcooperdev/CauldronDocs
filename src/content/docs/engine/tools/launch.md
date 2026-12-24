@@ -3,7 +3,7 @@ title: Launch Builder
 description: 'Launch Builder Page'
 ---
 
-This tool is in charge of building the launch script and creating the log file.
+This tool is in charge of building the launch command and creating the log file.
 
 > Most projects will not need this tool directly.
 > [startGame](/engine/controllers/client#startgame-version-loaderinfo-authinfo-overrides) calls it for you.
@@ -64,6 +64,17 @@ The script is written to `.temp/launch.sh` (Linux / macOS) or `.temp/launch.bat`
 
 On macOS each argument is written on its own line (`-cp <path>` and `--flag <value>` pairs are kept together) and
 arguments containing spaces or special characters are quoted. Linux uses `java` and Windows uses `javaw`.
+
+### buildCommand (manifest, jreVersion, jvmRules, gameRules)
+
+This function builds what is needed to start the game without writing a launch script.
+[startGame](/engine/controllers/client#startgame-version-loaderinfo-authinfo-overrides) uses it.
+
+It takes the same parameters as [buildFile](#buildfile-manifest-jreversion-jvmrules-gamerules), and returns:
+
++ `javaPath`: Path of the Java executable
++ `args`: Array of arguments
++ `env`: Environment variables. The class path is passed as `CLASSPATH` to keep the command short
 
 ### Launch Variables
 

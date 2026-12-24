@@ -3,7 +3,7 @@ title: Cauldron Engine
 description: 'Index page for Cauldron Engine'
 ---
 
-> This Documentation is correct for version [0.16.0](https://github.com/jackcooperdev/CauldronEngine)
+> This Documentation is correct for version [0.17.0](https://github.com/jackcooperdev/CauldronEngine)
 > of CauldronEngine
 
 ## What does this do?
@@ -22,6 +22,8 @@ This project is licensed under [GPL 3.0](https://choosealicense.com/licenses/gpl
 project follows the license guidelines.
 
 ## Setup
+
+CauldronEngine requires Node.js 20.19, 22.12 or later.
 
 To Install the package, run the following command
 

@@ -19,10 +19,14 @@ This function takes the following parameters:
 + `label`: (Optional) Text shown next to the progress bar (Default: `Downloading Files`)
 
 Each item is checked against its SHA1 checksum and downloaded if it is missing or invalid.
-On Linux and macOS, `.jar` files and items marked `isExecutable` are made executable.
+Items with the same destination and file name are processed once. Up to 128 items are processed at a time.
+
+Items with a `compressed` field are downloaded compressed, falling back to `origin` if that fails.
+On Linux and macOS, downloaded `.jar` files and items marked `isExecutable` are made executable.
 
 The function will return an empty array once every item has been verified. If an item cannot be downloaded, the
-function will reject with `File Not Found: <origin>`.
+function will reject with `File Not Found: <origin>`. If a file still does not match its checksum after 3 downloads,
+it rejects with `Checksum mismatch: <origin>`.
 
 If the client is offline and a file is missing or invalid, the function rejects with the
 [corrupted installation error](/engine/tools/file#download-url-location-filename).
@@ -61,7 +65,8 @@ piped or redirected (for example when CauldronCLI runs in headless mode), so JSO
   "fileName": "The file name",
   "sha1": "SHA1 Checksum (Input NONE to skip verification)",
   "isExecutable": "(Optional) Make the file executable after download",
-  "isNative": "(Optional) Whether the item is a native library"
+  "isNative": "(Optional) Whether the item is a native library",
+  "compressed": "(Optional) LZMA copy of the file, as { origin, sha1 }"
 }
 ```
 

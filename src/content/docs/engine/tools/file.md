@@ -17,14 +17,21 @@ It takes the following parameters:
 + `location`: Download destination without the file name
 + `fileName`: File Name
 
-It will return `true` / `false` dependent on whether the file downloads successfully. Downloads are retried up to 50
-times.
+It will return `true` / `false` dependent on whether the file downloads successfully. Downloads are tried up to 5 times with
+a growing delay. Most `4xx` errors are not retried.
 
 If the client is offline, the function rejects with:
 
 ```
 Version Installation is corrupted! Please Reinstall with a stable internet connection. Issue With: <url>
 ```
+
+### downloadCompressed (fileObject)
+
+Downloads the LZMA file in the object's `compressed` field, checks it and unpacks it to `destination` / `fileName`.
+
+It will return `true` / `false` dependent on whether this succeeds. It can also reject, for example if the client is
+offline or the data cannot be unpacked.
 
 ### validate (fileObject)
 
