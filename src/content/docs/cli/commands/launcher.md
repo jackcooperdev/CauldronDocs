@@ -26,7 +26,7 @@ Options:
 + `-o <overrides>` `--overrides <overrides>`: Launch overrides as CSV. See [Overrides](#overrides)
 + `--curseforge_mods <mods>`: CSV of CurseForge mod slugs to install
 + `--modrinth_mods <mods>`: CSV of Modrinth mod slugs to install
-+ `-c` `--cache`: Use the existing modpack called `<name>` instead of rebuilding it from the mod flags
++ `-c` `--cache`: Use the existing modpack called `<name>` and ignore the mod flags
 + `-i` `--dry`: Install the game without launching it (Default: false)
 + `-g` `--headless`: Skip interactive elements
 + `-d` `--debug`: Output extra debugging information
@@ -45,6 +45,9 @@ Each instance runs in its own folder at `sessions/<name>` in the Cauldron folder
 
 If `--name` matches an existing [modpack](/cli/commands/modpacks), its mods are installed and its Minecraft version
 and loader are used.
+
+The mod flags create a new modpack. If one called `<name>` already exists, `Modpack Already Exists with that name` is
+reported and the pack is not updated. Use `--cache`, or leave out the mod flags, to launch it.
 
 ### Examples
 

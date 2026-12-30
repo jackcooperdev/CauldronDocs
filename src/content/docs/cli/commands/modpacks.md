@@ -9,7 +9,8 @@ and launched with [`start`](/cli/commands/launcher#start). Packs use the
 
 ## createMPack
 
-Create a new modpack and install its mods.
+Create a new modpack and install its mods. If a modpack with that name already exists, the command reports
+`Modpack Already Exists with that name`.
 
 Usage:
 
@@ -23,8 +24,8 @@ Options:
 + `-n <name>` `--name <name>`: Modpack Name (Required)
 + `-l <loader>` `--mc_loader <loader>`: Loader (Default: `vanilla`)
 + `-x <version>` `--mc_loader_version <version>`: Loader Version
-+ `--curseforge_mods <mods>`: CSV of CurseForge mod slugs
-+ `--modrinth_mods <mods>`: CSV of Modrinth mod slugs
++ `--curseforge_mods <mods>`: CSV of CurseForge entries (see [Mod entries](#mod-entries))
++ `--modrinth_mods <mods>`: CSV of Modrinth entries (see [Mod entries](#mod-entries))
 + `-g` `--headless`: Skip interactive elements
 + `-d` `--debug`: Output extra debugging information
 
@@ -32,6 +33,20 @@ Example:
 
 ```bash
 cauldroncli createMPack -n my-pack -v 1.21.1 -l fabric --modrinth_mods fabric-api,sodium
+```
+
+### Mod entries
+
+Each entry is `[type:]slug[@version]`.
+
++ `slug`: The project slug
++ `version`: (Optional) A CurseForge file ID or Modrinth version ID to pin. This is not the version number. Defaults to
+  `latest`. If a Modrinth version ID doesn't match the pack's Minecraft version and loader, the latest version is used
++ `type`: (Optional, CurseForge only) One of `mod` (default), `plugin`, `resourcepack`, `world`, `customization`,
+  `datapack`, `addon`, `modpack` or `shader`
+
+```bash
+cauldroncli createMPack -n my-pack -v 1.21.1 -l fabric --curseforge_mods jei,resourcepack:<slug>@<fileId>
 ```
 
 ## importMPack
@@ -93,7 +108,7 @@ Options:
 
 + `-n <name>` `--name <name>`: Modpack Name (Required)
 + `--remove <mods>`: CSV of mod slugs to remove
-+ `--curseforge_mods <mods>`: CSV of CurseForge mod slugs to add
++ `--curseforge_mods <mods>`: CSV of CurseForge mod slugs to add. `[type:]slug[@version]` entries are not supported here
 + `--modrinth_mods <mods>`: CSV of Modrinth mod slugs to add
 + `-g` `--headless`: Skip interactive elements
 + `-d` `--debug`: Output extra debugging information

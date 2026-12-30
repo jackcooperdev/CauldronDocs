@@ -29,7 +29,7 @@ Parameters:
 | `loaderVersion`    | (Optional) Loader version. Leave out, or use `latest`, `release` or `default`, for the recommended version |
 | `mods`             | Array of [mod entries](#mod-entry)                                          |
 
-> **Warning:** If `<dir>/<name>` already exists it is **deleted** and recreated.
+> **Note:** If `<dir>/<name>` already exists, `createPack` rejects and does not change it. Delete the folder first to recreate the pack.
 
 The function creates the pack and then adds the mods using [addMods](#addmods-packpath-mods).
 
@@ -37,6 +37,7 @@ It resolves with the contents of `pack.json`.
 
 It rejects with:
 
++ `Modpack Already Exists with that name` if `<dir>/<name>` already exists
 + `version not valid` if the Minecraft version is not supported by the loader
 + any error from [addMods](#addmods-packpath-mods)
 
@@ -83,7 +84,7 @@ It resolves `true`.
 It rejects with one of the following if a matching file cannot be found:
 
 + `mod not found <slug>` (CurseForge)
-+ `mod file not found` (CurseForge)
++ `File not found for selected version` (CurseForge)
 + `mod has no valid version for this mc version / loader` (Modrinth)
 
 ```js
@@ -123,5 +124,11 @@ Returns the contents of the pack's [`index.json`](/modmanager/introduction#index
 
 + `source`: `cf` (CurseForge) or `mr` (Modrinth)
 + `slug`: The project slug from the mod's page URL, e.g. `sodium` from `modrinth.com/mod/sodium`
++ `version`: (Optional) A file to pin. A CurseForge file ID or a Modrinth version ID. Leave out, or use `latest`, for the latest matching file
++ `type`: (Optional, CurseForge only) The class to search. One of `mod` (default), `plugin`, `resourcepack`, `world`, `customization`, `datapack`, `addon`, `modpack` or `shader`
 
-> CurseForge lookups only search mods. Resource packs and shaders can be added from Modrinth.
+```json
+{ "source": "cf", "slug": "<project-slug>", "type": "resourcepack", "version": "<file-id>" }
+```
+
+> CurseForge lookups search mods by default. Set `type` to search another class. Resource packs and shaders can also be added from Modrinth.
